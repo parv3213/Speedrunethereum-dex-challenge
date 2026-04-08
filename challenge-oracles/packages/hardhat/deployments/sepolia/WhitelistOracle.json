@@ -1,0 +1,290 @@
+{
+  "address": "0xE37336bccC936E1e3Ce292Ca8394544860D4BAEA",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "EmptyArray",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "IndexOutOfBounds",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NoOraclesAvailable",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "OnlyOwner",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "oracleAddress",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "oracleOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OracleAdded",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "oracleAddress",
+          "type": "address"
+        }
+      ],
+      "name": "OracleRemoved",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "STALE_DATA_WINDOW",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_owner",
+          "type": "address"
+        }
+      ],
+      "name": "addOracle",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getActiveOracleNodes",
+      "outputs": [
+        {
+          "internalType": "address[]",
+          "name": "",
+          "type": "address[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getPrice",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "oracles",
+      "outputs": [
+        {
+          "internalType": "contract SimpleOracle",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "index",
+          "type": "uint256"
+        }
+      ],
+      "name": "removeOracle",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x7bd5bef867941a83290ceb70105e050670c6c4a51b7b937b89e2c1c8c36fad4e",
+  "receipt": {
+    "to": null,
+    "from": "0xd64074521fe9029dc358581744d72B01FEFCB52D",
+    "contractAddress": "0xE37336bccC936E1e3Ce292Ca8394544860D4BAEA",
+    "transactionIndex": 92,
+    "gasUsed": "797325",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x36f5b86bcc2fa424a2a5455356c2c330c3ef1bb7c6951f143c78ed6d1c05c199",
+    "transactionHash": "0x7bd5bef867941a83290ceb70105e050670c6c4a51b7b937b89e2c1c8c36fad4e",
+    "logs": [],
+    "blockNumber": 10615343,
+    "cumulativeGasUsed": "14826047",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [],
+  "numDeployments": 1,
+  "solcInputHash": "d18602b75583f12f3cdd9bf976275b44",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.30+commit.73712a01\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"EmptyArray\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"IndexOutOfBounds\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NoOraclesAvailable\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"OnlyOwner\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"oracleAddress\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"oracleOwner\",\"type\":\"address\"}],\"name\":\"OracleAdded\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"oracleAddress\",\"type\":\"address\"}],\"name\":\"OracleRemoved\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"STALE_DATA_WINDOW\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_owner\",\"type\":\"address\"}],\"name\":\"addOracle\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getActiveOracleNodes\",\"outputs\":[{\"internalType\":\"address[]\",\"name\":\"\",\"type\":\"address[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getPrice\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"oracles\",\"outputs\":[{\"internalType\":\"contract SimpleOracle\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"index\",\"type\":\"uint256\"}],\"name\":\"removeOracle\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{\"addOracle(address)\":{\"details\":\"Creates a new SimpleOracle instance and adds it to the oracles array.\",\"params\":{\"_owner\":\"The address that will own the newly created oracle and can update its price\"}},\"getActiveOracleNodes()\":{\"details\":\"Iterates through all oracles and filters those with recent timestamps (within STALE_DATA_WINDOW).      Uses a temporary array to collect active nodes, then creates a right-sized return array      for gas optimization.\",\"returns\":{\"_0\":\"An array of addresses representing the currently active oracle contracts\"}},\"getPrice()\":{\"details\":\"Filters oracles with timestamps older than STALE_DATA_WINDOW, then calculates median      of remaining valid prices. Uses StatisticsUtils for sorting and median calculation.\",\"returns\":{\"_0\":\"The median price from all active oracles\"}},\"removeOracle(uint256)\":{\"details\":\"Uses swap-and-pop pattern for gas-efficient removal. Order is not preserved.      Reverts with IndexOutOfBounds, if the provided index is >= oracles.length.\",\"params\":{\"index\":\"The index of the oracle to remove from the oracles array\"}}},\"version\":1},\"userdoc\":{\"errors\":{\"EmptyArray()\":[{\"notice\":\"Errors //////\"}],\"OnlyOwner()\":[{\"notice\":\"Errors //////\"}]},\"events\":{\"OracleAdded(address,address)\":{\"notice\":\"Events /////\"}},\"kind\":\"user\",\"methods\":{\"addOracle(address)\":{\"notice\":\"Adds a new oracle to the whitelist by deploying a SimpleOracle contract (only contract owner)\"},\"constructor\":{\"notice\":\"Constructor ///\"},\"getActiveOracleNodes()\":{\"notice\":\"Returns the addresses of all oracles that have updated their price within the last STALE_DATA_WINDOW\"},\"getPrice()\":{\"notice\":\"Returns the aggregated price from all active oracles using median calculation\"},\"owner()\":{\"notice\":\"State Variables //\"},\"removeOracle(uint256)\":{\"notice\":\"Removes an oracle from the whitelist by its array index (only contract owner)\"}},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/00_Whitelist/WhitelistOracle.sol\":\"WhitelistOracle\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"contracts/00_Whitelist/SimpleOracle.sol\":{\"content\":\"//SPDX-License-Identifier: MIT\\npragma solidity >=0.8.0 <0.9.0;\\n\\ncontract SimpleOracle {\\n    /////////////////\\n    /// Errors //////\\n    /////////////////\\n\\n    error OnlyOwner();\\n\\n    //////////////////////\\n    /// State Variables //\\n    //////////////////////\\n\\n    uint256 public price;\\n    uint256 public timestamp;\\n    address public owner;\\n\\n    ////////////////\\n    /// Events /////\\n    ////////////////\\n\\n    event PriceUpdated(uint256 newPrice);\\n\\n    ///////////////////\\n    /// Constructor ///\\n    ///////////////////\\n\\n    constructor(address _owner) {\\n        owner = _owner;\\n    }\\n\\n    ///////////////////\\n    /// Modifiers /////\\n    ///////////////////\\n\\n    /**\\n     * @notice Modifier to restrict function access to the contract owner\\n     * @dev Currently disabled to make it easy for you to impersonate the owner\\n     */\\n    modifier onlyOwner() {\\n        // Intentionally removing the owner requirement to make it easy for you to impersonate the owner\\n        // if (msg.sender != owner) revert OnlyOwner();\\n        _;\\n    }\\n\\n    ///////////////////\\n    /// Functions /////\\n    ///////////////////\\n\\n    /**\\n     * @notice Updates the oracle price with a new value (only contract owner)\\n     * @dev Sets the price and records the current block timestamp for freshness tracking.\\n     *      Emits PriceUpdated event upon successful update.\\n     * @param _newPrice The new price value to set for this oracle\\n     */\\n    function setPrice(uint256 _newPrice) public onlyOwner {\\n        price = _newPrice;\\n        timestamp = block.timestamp;\\n        emit PriceUpdated(_newPrice);\\n    }\\n\\n    /**\\n     * @notice Returns the current price and its timestamp\\n     * @dev Provides both the stored price value and when it was last updated.\\n     *      Used by aggregators to determine price freshness.\\n     * @return price The current price stored in this oracle\\n     * @return timestamp The block timestamp when the price was last updated\\n     */\\n    function getPrice() public view returns (uint256, uint256) {\\n        return (price, timestamp);\\n    }\\n}\\n\",\"keccak256\":\"0xf7824e681abc476a008bc4aa06b41e0c9d54e3a84db98ae142dae10eb022275b\",\"license\":\"MIT\"},\"contracts/00_Whitelist/WhitelistOracle.sol\":{\"content\":\"//SPDX-License-Identifier: MIT\\npragma solidity >=0.8.0 <0.9.0;\\n\\nimport \\\"./SimpleOracle.sol\\\";\\nimport { StatisticsUtils } from \\\"../utils/StatisticsUtils.sol\\\";\\n\\ncontract WhitelistOracle {\\n    using StatisticsUtils for uint256[];\\n\\n    /////////////////\\n    /// Errors //////\\n    /////////////////\\n\\n    error OnlyOwner();\\n    error IndexOutOfBounds();\\n    error NoOraclesAvailable();\\n\\n    //////////////////////\\n    /// State Variables //\\n    //////////////////////\\n\\n    address public owner;\\n    SimpleOracle[] public oracles;\\n    uint256 public constant STALE_DATA_WINDOW = 24 seconds;\\n\\n    ////////////////\\n    /// Events /////\\n    ////////////////\\n\\n    event OracleAdded(address oracleAddress, address oracleOwner);\\n    event OracleRemoved(address oracleAddress);\\n\\n    ///////////////////\\n    /// Modifiers /////\\n    ///////////////////\\n\\n    /**\\n     * @notice Modifier to restrict function access to the contract owner\\n     * @dev Currently disabled to make it easy for you to impersonate the owner\\n     */\\n    modifier onlyOwner() {\\n        // if (msg.sender != owner) revert OnlyOwner();\\n        _;\\n    }\\n\\n    ///////////////////\\n    /// Constructor ///\\n    ///////////////////\\n\\n    constructor() {\\n        owner = msg.sender;\\n    }\\n\\n    ///////////////////\\n    /// Functions /////\\n    ///////////////////\\n\\n    /**\\n     * @notice Adds a new oracle to the whitelist by deploying a SimpleOracle contract (only contract owner)\\n     * @dev Creates a new SimpleOracle instance and adds it to the oracles array.\\n     * @param _owner The address that will own the newly created oracle and can update its price\\n     */\\n    function addOracle(address _owner) public onlyOwner {\\n        SimpleOracle newOracle = new SimpleOracle(_owner);\\n        oracles.push(newOracle);\\n        emit OracleAdded(address(newOracle), _owner);\\n    }\\n\\n    /**\\n     * @notice Removes an oracle from the whitelist by its array index (only contract owner)\\n     * @dev Uses swap-and-pop pattern for gas-efficient removal. Order is not preserved.\\n     *      Reverts with IndexOutOfBounds, if the provided index is >= oracles.length.\\n     * @param index The index of the oracle to remove from the oracles array\\n     */\\n    function removeOracle(uint256 index) public onlyOwner {\\n        uint256 len = oracles.length;\\n        if (index >= len) revert IndexOutOfBounds();\\n        address removedOracle = address(oracles[index]);\\n        oracles[index] = oracles[len - 1];\\n        oracles.pop();\\n        emit OracleRemoved(removedOracle);\\n    }\\n\\n    /**\\n     * @notice Returns the aggregated price from all active oracles using median calculation\\n     * @dev Filters oracles with timestamps older than STALE_DATA_WINDOW, then calculates median\\n     *      of remaining valid prices. Uses StatisticsUtils for sorting and median calculation.\\n     * @return The median price from all active oracles\\n     */\\n    function getPrice() public view returns (uint256) {\\n        uint256 activeOracles = 0;\\n        uint256 len = oracles.length;\\n        if (len == 0) revert NoOraclesAvailable();\\n        uint256[] memory freshMemories = new uint256[](len);\\n\\n        for (uint256 i; i < len; ++i) {\\n            (uint256 price, uint256 timestamp) = oracles[i].getPrice();\\n            if (block.timestamp - timestamp > STALE_DATA_WINDOW) continue;\\n            freshMemories[activeOracles] = price;\\n            activeOracles++;\\n        }\\n\\n        uint256[] memory onlyFreshMemories = new uint256[](activeOracles);\\n        for (uint256 i; i < activeOracles; ++i) {\\n            onlyFreshMemories[i] = freshMemories[i];\\n        }\\n\\n        onlyFreshMemories.sort();\\n        return onlyFreshMemories.getMedian();\\n    }\\n\\n    /**\\n     * @notice Returns the addresses of all oracles that have updated their price within the last STALE_DATA_WINDOW\\n     * @dev Iterates through all oracles and filters those with recent timestamps (within STALE_DATA_WINDOW).\\n     *      Uses a temporary array to collect active nodes, then creates a right-sized return array\\n     *      for gas optimization.\\n     * @return An array of addresses representing the currently active oracle contracts\\n     */\\n    function getActiveOracleNodes() public view returns (address[] memory) {\\n        uint256 activeOracles = 0;\\n        uint256 len = oracles.length;\\n        address[] memory freshOracles = new address[](len);\\n\\n        for (uint256 i = 0; i < len; ++i) {\\n            (, uint256 timestamp) = oracles[i].getPrice();\\n            if (block.timestamp - timestamp > STALE_DATA_WINDOW) continue;\\n            freshOracles[activeOracles] = address(oracles[i]);\\n            ++activeOracles;\\n        }\\n\\n        address[] memory onlyFreshOracles = new address[](activeOracles);\\n        for (uint256 i; i < activeOracles; ++i) {\\n            onlyFreshOracles[i] = freshOracles[i];\\n        }\\n\\n        return onlyFreshOracles;\\n    }\\n}\\n\",\"keccak256\":\"0xe2b8acb32ade5141e39830449acfb198fa463606198bf4740d069d47174f863d\",\"license\":\"MIT\"},\"contracts/utils/StatisticsUtils.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity >=0.8.0 <0.9.0;\\n\\nlibrary StatisticsUtils {\\n    /////////////////\\n    /// Errors //////\\n    /////////////////\\n\\n    error EmptyArray();\\n\\n    ///////////////////\\n    /// Functions /////\\n    ///////////////////\\n\\n    /**\\n     * @notice Sorts an array of uint256 values in ascending order using selection sort\\n     * @dev Uses selection sort algorithm which is not gas-efficient but acceptable for small arrays.\\n     *      This implementation mimics the early MakerDAO Medianizer exactly.\\n     *      Modifies the input array in-place.\\n     * @param arr The array of uint256 values to sort in ascending order\\n     */\\n    function sort(uint256[] memory arr) internal pure {\\n        uint256 n = arr.length;\\n        for (uint256 i = 0; i < n; i++) {\\n            uint256 minIndex = i;\\n            for (uint256 j = i + 1; j < n; j++) {\\n                if (arr[j] < arr[minIndex]) {\\n                    minIndex = j;\\n                }\\n            }\\n            if (minIndex != i) {\\n                (arr[i], arr[minIndex]) = (arr[minIndex], arr[i]);\\n            }\\n        }\\n    }\\n\\n    /**\\n     * @notice Calculates the median value from a sorted array of uint256 values\\n     * @dev For arrays with even length, returns the average of the two middle elements.\\n     *      For arrays with odd length, returns the middle element.\\n     *      Assumes the input array is already sorted in ascending order.\\n     * @param arr The sorted array of uint256 values to calculate median from\\n     * @return The median value as a uint256\\n     */\\n    function getMedian(uint256[] memory arr) internal pure returns (uint256) {\\n        uint256 length = arr.length;\\n        if (length == 0) revert EmptyArray();\\n        if (length % 2 == 0) {\\n            return (arr[length / 2 - 1] + arr[length / 2]) / 2;\\n        } else {\\n            return arr[length / 2];\\n        }\\n    }\\n}\\n\",\"keccak256\":\"0xc0949844270a074ee4289211c32b5e33062343fb5ae282c314a944e344e609cc\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x6080604052348015600f57600080fd5b50600080546001600160a01b03191633179055610d0f806100316000396000f3fe608060405234801561001057600080fd5b506004361061007d5760003560e01c8063977e79231161005b578063977e7923146100da57806398d5fdca146100f0578063df5dd1a5146100f8578063fb152f8c1461010b57600080fd5b80635b69a7d81461008257806380935dbf146100b25780638da5cb5b146100c7575b600080fd5b610095610090366004610955565b610120565b6040516001600160a01b0390911681526020015b60405180910390f35b6100c56100c0366004610955565b61014a565b005b600054610095906001600160a01b031681565b6100e2601881565b6040519081526020016100a9565b6100e2610286565b6100c561010636600461096e565b610496565b610113610561565b6040516100a99190610997565b6001818154811061013057600080fd5b6000918252602090912001546001600160a01b0316905081565b60015480821061016d57604051634e23d03560e01b815260040160405180910390fd5b600060018381548110610182576101826109e3565b6000918252602090912001546001600160a01b0316905060016101a58184610a0f565b815481106101b5576101b56109e3565b600091825260209091200154600180546001600160a01b0390921691859081106101e1576101e16109e3565b9060005260206000200160006101000a8154816001600160a01b0302191690836001600160a01b03160217905550600180548061022057610220610a28565b6000828152602090819020600019908301810180546001600160a01b03191690559091019091556040516001600160a01b03831681527f9c8e7d83025bef8a04c664b2f753f64b8814bdb7e27291d7e50935f18cc3c712910160405180910390a1505050565b60015460009081908082036102ae5760405163d9aad26b60e01b815260040160405180910390fd5b60008167ffffffffffffffff8111156102c9576102c9610a3e565b6040519080825280602002602001820160405280156102f2578160200160208202803683370190505b50905060005b828110156103e85760008060018381548110610316576103166109e3565b9060005260206000200160009054906101000a90046001600160a01b03166001600160a01b03166398d5fdca6040518163ffffffff1660e01b81526004016040805180830381865afa158015610370573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906103949190610a54565b909250905060186103a58242610a0f565b11156103b25750506103e0565b818487815181106103c5576103c56109e3565b6020908102919091010152856103da81610a78565b96505050505b6001016102f8565b5060008367ffffffffffffffff81111561040457610404610a3e565b60405190808252806020026020018201604052801561042d578160200160208202803683370190505b50905060005b8481101561047a5782818151811061044d5761044d6109e3565b6020026020010151828281518110610467576104676109e3565b6020908102919091010152600101610433565b5061048481610782565b61048d81610873565b94505050505090565b6000816040516104a590610948565b6001600160a01b039091168152602001604051809103906000f0801580156104d1573d6000803e3d6000fd5b506001805480820182556000919091527fb10e2d527612073b26eecdfd717e6a320cf44b4afac2b0732d9fcbe2b7fa0cf60180546001600160a01b0319166001600160a01b038381169182179092556040805191825291851660208201529192507f828d2be040dede7698182e08dfa8bfbd663c879aee772509c4a2bd961d0ed43f910160405180910390a15050565b600154606090600090818167ffffffffffffffff81111561058457610584610a3e565b6040519080825280602002602001820160405280156105ad578160200160208202803683370190505b50905060005b828110156106da576000600182815481106105d0576105d06109e3565b9060005260206000200160009054906101000a90046001600160a01b03166001600160a01b03166398d5fdca6040518163ffffffff1660e01b81526004016040805180830381865afa15801561062a573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061064e9190610a54565b91506018905061065e8242610a0f565b111561066a57506106d2565b6001828154811061067d5761067d6109e3565b9060005260206000200160009054906101000a90046001600160a01b03168386815181106106ad576106ad6109e3565b6001600160a01b03909216602092830291909101909101526106ce85610a78565b9450505b6001016105b3565b5060008367ffffffffffffffff8111156106f6576106f6610a3e565b60405190808252806020026020018201604052801561071f578160200160208202803683370190505b50905060005b848110156107795782818151811061073f5761073f6109e3565b6020026020010151828281518110610759576107596109e3565b6001600160a01b0390921660209283029190910190910152600101610725565b50949350505050565b805160005b8181101561086e5780600061079d826001610a91565b90505b838110156107ee578482815181106107ba576107ba6109e3565b60200260200101518582815181106107d4576107d46109e3565b602002602001015110156107e6578091505b6001016107a0565b5081811461086557838181518110610808576108086109e3565b6020026020010151848381518110610822576108226109e3565b602002602001015185848151811061083c5761083c6109e3565b60200260200101868481518110610855576108556109e3565b6020908102919091010191909152525b50600101610787565b505050565b80516000908082036108985760405163521299a960e01b815260040160405180910390fd5b6108a3600282610aba565b60000361091c576002836108b78284610ace565b815181106108c7576108c76109e3565b60200260200101518460016002856108df9190610ace565b6108e99190610a0f565b815181106108f9576108f96109e3565b602002602001015161090b9190610a91565b6109159190610ace565b9392505050565b82610928600283610ace565b81518110610938576109386109e3565b6020026020010151915050919050565b6101f780610ae383390190565b60006020828403121561096757600080fd5b5035919050565b60006020828403121561098057600080fd5b81356001600160a01b038116811461091557600080fd5b602080825282518282018190526000918401906040840190835b818110156109d85783516001600160a01b03168352602093840193909201916001016109b1565b509095945050505050565b634e487b7160e01b600052603260045260246000fd5b634e487b7160e01b600052601160045260246000fd5b81810381811115610a2257610a226109f9565b92915050565b634e487b7160e01b600052603160045260246000fd5b634e487b7160e01b600052604160045260246000fd5b60008060408385031215610a6757600080fd5b505080516020909101519092909150565b600060018201610a8a57610a8a6109f9565b5060010190565b80820180821115610a2257610a226109f9565b634e487b7160e01b600052601260045260246000fd5b600082610ac957610ac9610aa4565b500690565b600082610add57610add610aa4565b50049056fe6080604052348015600f57600080fd5b506040516101f73803806101f7833981016040819052602c916050565b600280546001600160a01b0319166001600160a01b0392909216919091179055607e565b600060208284031215606157600080fd5b81516001600160a01b0381168114607757600080fd5b9392505050565b61016a8061008d6000396000f3fe608060405234801561001057600080fd5b50600436106100575760003560e01c80638da5cb5b1461005c57806391b7f5ed1461008c57806398d5fdca146100a1578063a035b1fe146100bc578063b80777ea146100d3575b600080fd5b60025461006f906001600160a01b031681565b6040516001600160a01b0390911681526020015b60405180910390f35b61009f61009a36600461011b565b6100dc565b005b60005460015460408051928352602083019190915201610083565b6100c560005481565b604051908152602001610083565b6100c560015481565b6000819055426001556040518181527f66cbca4f3c64fecf1dcb9ce094abcf7f68c3450a1d4e3a8e917dd621edb4ebe09060200160405180910390a150565b60006020828403121561012d57600080fd5b503591905056fea26469706673582212205e0eb2c897b1cd70ca6dce9a449a029714a447af03cbe4c40c8308039c3e424f64736f6c634300081e0033a2646970667358221220a22e0d67b189e503ee10b75622a52be9ce7a919234c9fbee1f04e26b39e038fa64736f6c634300081e0033",
+  "deployedBytecode": "0x608060405234801561001057600080fd5b506004361061007d5760003560e01c8063977e79231161005b578063977e7923146100da57806398d5fdca146100f0578063df5dd1a5146100f8578063fb152f8c1461010b57600080fd5b80635b69a7d81461008257806380935dbf146100b25780638da5cb5b146100c7575b600080fd5b610095610090366004610955565b610120565b6040516001600160a01b0390911681526020015b60405180910390f35b6100c56100c0366004610955565b61014a565b005b600054610095906001600160a01b031681565b6100e2601881565b6040519081526020016100a9565b6100e2610286565b6100c561010636600461096e565b610496565b610113610561565b6040516100a99190610997565b6001818154811061013057600080fd5b6000918252602090912001546001600160a01b0316905081565b60015480821061016d57604051634e23d03560e01b815260040160405180910390fd5b600060018381548110610182576101826109e3565b6000918252602090912001546001600160a01b0316905060016101a58184610a0f565b815481106101b5576101b56109e3565b600091825260209091200154600180546001600160a01b0390921691859081106101e1576101e16109e3565b9060005260206000200160006101000a8154816001600160a01b0302191690836001600160a01b03160217905550600180548061022057610220610a28565b6000828152602090819020600019908301810180546001600160a01b03191690559091019091556040516001600160a01b03831681527f9c8e7d83025bef8a04c664b2f753f64b8814bdb7e27291d7e50935f18cc3c712910160405180910390a1505050565b60015460009081908082036102ae5760405163d9aad26b60e01b815260040160405180910390fd5b60008167ffffffffffffffff8111156102c9576102c9610a3e565b6040519080825280602002602001820160405280156102f2578160200160208202803683370190505b50905060005b828110156103e85760008060018381548110610316576103166109e3565b9060005260206000200160009054906101000a90046001600160a01b03166001600160a01b03166398d5fdca6040518163ffffffff1660e01b81526004016040805180830381865afa158015610370573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906103949190610a54565b909250905060186103a58242610a0f565b11156103b25750506103e0565b818487815181106103c5576103c56109e3565b6020908102919091010152856103da81610a78565b96505050505b6001016102f8565b5060008367ffffffffffffffff81111561040457610404610a3e565b60405190808252806020026020018201604052801561042d578160200160208202803683370190505b50905060005b8481101561047a5782818151811061044d5761044d6109e3565b6020026020010151828281518110610467576104676109e3565b6020908102919091010152600101610433565b5061048481610782565b61048d81610873565b94505050505090565b6000816040516104a590610948565b6001600160a01b039091168152602001604051809103906000f0801580156104d1573d6000803e3d6000fd5b506001805480820182556000919091527fb10e2d527612073b26eecdfd717e6a320cf44b4afac2b0732d9fcbe2b7fa0cf60180546001600160a01b0319166001600160a01b038381169182179092556040805191825291851660208201529192507f828d2be040dede7698182e08dfa8bfbd663c879aee772509c4a2bd961d0ed43f910160405180910390a15050565b600154606090600090818167ffffffffffffffff81111561058457610584610a3e565b6040519080825280602002602001820160405280156105ad578160200160208202803683370190505b50905060005b828110156106da576000600182815481106105d0576105d06109e3565b9060005260206000200160009054906101000a90046001600160a01b03166001600160a01b03166398d5fdca6040518163ffffffff1660e01b81526004016040805180830381865afa15801561062a573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061064e9190610a54565b91506018905061065e8242610a0f565b111561066a57506106d2565b6001828154811061067d5761067d6109e3565b9060005260206000200160009054906101000a90046001600160a01b03168386815181106106ad576106ad6109e3565b6001600160a01b03909216602092830291909101909101526106ce85610a78565b9450505b6001016105b3565b5060008367ffffffffffffffff8111156106f6576106f6610a3e565b60405190808252806020026020018201604052801561071f578160200160208202803683370190505b50905060005b848110156107795782818151811061073f5761073f6109e3565b6020026020010151828281518110610759576107596109e3565b6001600160a01b0390921660209283029190910190910152600101610725565b50949350505050565b805160005b8181101561086e5780600061079d826001610a91565b90505b838110156107ee578482815181106107ba576107ba6109e3565b60200260200101518582815181106107d4576107d46109e3565b602002602001015110156107e6578091505b6001016107a0565b5081811461086557838181518110610808576108086109e3565b6020026020010151848381518110610822576108226109e3565b602002602001015185848151811061083c5761083c6109e3565b60200260200101868481518110610855576108556109e3565b6020908102919091010191909152525b50600101610787565b505050565b80516000908082036108985760405163521299a960e01b815260040160405180910390fd5b6108a3600282610aba565b60000361091c576002836108b78284610ace565b815181106108c7576108c76109e3565b60200260200101518460016002856108df9190610ace565b6108e99190610a0f565b815181106108f9576108f96109e3565b602002602001015161090b9190610a91565b6109159190610ace565b9392505050565b82610928600283610ace565b81518110610938576109386109e3565b6020026020010151915050919050565b6101f780610ae383390190565b60006020828403121561096757600080fd5b5035919050565b60006020828403121561098057600080fd5b81356001600160a01b038116811461091557600080fd5b602080825282518282018190526000918401906040840190835b818110156109d85783516001600160a01b03168352602093840193909201916001016109b1565b509095945050505050565b634e487b7160e01b600052603260045260246000fd5b634e487b7160e01b600052601160045260246000fd5b81810381811115610a2257610a226109f9565b92915050565b634e487b7160e01b600052603160045260246000fd5b634e487b7160e01b600052604160045260246000fd5b60008060408385031215610a6757600080fd5b505080516020909101519092909150565b600060018201610a8a57610a8a6109f9565b5060010190565b80820180821115610a2257610a226109f9565b634e487b7160e01b600052601260045260246000fd5b600082610ac957610ac9610aa4565b500690565b600082610add57610add610aa4565b50049056fe6080604052348015600f57600080fd5b506040516101f73803806101f7833981016040819052602c916050565b600280546001600160a01b0319166001600160a01b0392909216919091179055607e565b600060208284031215606157600080fd5b81516001600160a01b0381168114607757600080fd5b9392505050565b61016a8061008d6000396000f3fe608060405234801561001057600080fd5b50600436106100575760003560e01c80638da5cb5b1461005c57806391b7f5ed1461008c57806398d5fdca146100a1578063a035b1fe146100bc578063b80777ea146100d3575b600080fd5b60025461006f906001600160a01b031681565b6040516001600160a01b0390911681526020015b60405180910390f35b61009f61009a36600461011b565b6100dc565b005b60005460015460408051928352602083019190915201610083565b6100c560005481565b604051908152602001610083565b6100c560015481565b6000819055426001556040518181527f66cbca4f3c64fecf1dcb9ce094abcf7f68c3450a1d4e3a8e917dd621edb4ebe09060200160405180910390a150565b60006020828403121561012d57600080fd5b503591905056fea26469706673582212205e0eb2c897b1cd70ca6dce9a449a029714a447af03cbe4c40c8308039c3e424f64736f6c634300081e0033a2646970667358221220a22e0d67b189e503ee10b75622a52be9ce7a919234c9fbee1f04e26b39e038fa64736f6c634300081e0033",
+  "devdoc": {
+    "kind": "dev",
+    "methods": {
+      "addOracle(address)": {
+        "details": "Creates a new SimpleOracle instance and adds it to the oracles array.",
+        "params": {
+          "_owner": "The address that will own the newly created oracle and can update its price"
+        }
+      },
+      "getActiveOracleNodes()": {
+        "details": "Iterates through all oracles and filters those with recent timestamps (within STALE_DATA_WINDOW).      Uses a temporary array to collect active nodes, then creates a right-sized return array      for gas optimization.",
+        "returns": {
+          "_0": "An array of addresses representing the currently active oracle contracts"
+        }
+      },
+      "getPrice()": {
+        "details": "Filters oracles with timestamps older than STALE_DATA_WINDOW, then calculates median      of remaining valid prices. Uses StatisticsUtils for sorting and median calculation.",
+        "returns": {
+          "_0": "The median price from all active oracles"
+        }
+      },
+      "removeOracle(uint256)": {
+        "details": "Uses swap-and-pop pattern for gas-efficient removal. Order is not preserved.      Reverts with IndexOutOfBounds, if the provided index is >= oracles.length.",
+        "params": {
+          "index": "The index of the oracle to remove from the oracles array"
+        }
+      }
+    },
+    "version": 1
+  },
+  "userdoc": {
+    "errors": {
+      "EmptyArray()": [
+        {
+          "notice": "Errors //////"
+        }
+      ],
+      "OnlyOwner()": [
+        {
+          "notice": "Errors //////"
+        }
+      ]
+    },
+    "events": {
+      "OracleAdded(address,address)": {
+        "notice": "Events /////"
+      }
+    },
+    "kind": "user",
+    "methods": {
+      "addOracle(address)": {
+        "notice": "Adds a new oracle to the whitelist by deploying a SimpleOracle contract (only contract owner)"
+      },
+      "constructor": {
+        "notice": "Constructor ///"
+      },
+      "getActiveOracleNodes()": {
+        "notice": "Returns the addresses of all oracles that have updated their price within the last STALE_DATA_WINDOW"
+      },
+      "getPrice()": {
+        "notice": "Returns the aggregated price from all active oracles using median calculation"
+      },
+      "owner()": {
+        "notice": "State Variables //"
+      },
+      "removeOracle(uint256)": {
+        "notice": "Removes an oracle from the whitelist by its array index (only contract owner)"
+      }
+    },
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 87,
+        "contract": "contracts/00_Whitelist/WhitelistOracle.sol:WhitelistOracle",
+        "label": "owner",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 91,
+        "contract": "contracts/00_Whitelist/WhitelistOracle.sol:WhitelistOracle",
+        "label": "oracles",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_array(t_contract(SimpleOracle)68)dyn_storage"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_array(t_contract(SimpleOracle)68)dyn_storage": {
+        "base": "t_contract(SimpleOracle)68",
+        "encoding": "dynamic_array",
+        "label": "contract SimpleOracle[]",
+        "numberOfBytes": "32"
+      },
+      "t_contract(SimpleOracle)68": {
+        "encoding": "inplace",
+        "label": "contract SimpleOracle",
+        "numberOfBytes": "20"
+      }
+    }
+  }
+}

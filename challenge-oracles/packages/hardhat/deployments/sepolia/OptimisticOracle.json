@@ -1,0 +1,972 @@
+{
+  "address": "0x5E91b07C5893eA93A2b1c3F1248502e604B0d208",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_decider",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "AlreadyClaimed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "AlreadySettled",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "AssertionNotFound",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "AssertionProposed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "AwaitingDecider",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidTime",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidValue",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotDisputedAssertion",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotProposedAssertion",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "OnlyDecider",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "OnlyOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ProposalDisputed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "TransferFailed",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "assertionId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "outcome",
+          "type": "bool"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "winner",
+          "type": "address"
+        }
+      ],
+      "name": "AssertionSettled",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "oldDecider",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "newDecider",
+          "type": "address"
+        }
+      ],
+      "name": "DeciderUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "assertionId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "asserter",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "reward",
+          "type": "uint256"
+        }
+      ],
+      "name": "EventAsserted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "assertionId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "disputer",
+          "type": "address"
+        }
+      ],
+      "name": "OutcomeDisputed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "assertionId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "proposer",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "outcome",
+          "type": "bool"
+        }
+      ],
+      "name": "OutcomeProposed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "assertionId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "asserter",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "RefundClaimed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "assertionId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "winner",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "RewardClaimed",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "DISPUTE_WINDOW",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MINIMUM_ASSERTION_WINDOW",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "internalType": "uint256",
+          "name": "startTime",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "endTime",
+          "type": "uint256"
+        }
+      ],
+      "name": "assertEvent",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "assertions",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "asserter",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "proposer",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "disputer",
+          "type": "address"
+        },
+        {
+          "internalType": "bool",
+          "name": "proposedOutcome",
+          "type": "bool"
+        },
+        {
+          "internalType": "bool",
+          "name": "resolvedOutcome",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint256",
+          "name": "reward",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "bond",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "startTime",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "endTime",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "claimed",
+          "type": "bool"
+        },
+        {
+          "internalType": "address",
+          "name": "winner",
+          "type": "address"
+        },
+        {
+          "internalType": "string",
+          "name": "description",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "assertionId",
+          "type": "uint256"
+        }
+      ],
+      "name": "claimDisputedReward",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "assertionId",
+          "type": "uint256"
+        }
+      ],
+      "name": "claimRefund",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "assertionId",
+          "type": "uint256"
+        }
+      ],
+      "name": "claimUndisputedReward",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "decider",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "assertionId",
+          "type": "uint256"
+        }
+      ],
+      "name": "disputeOutcome",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "assertionId",
+          "type": "uint256"
+        }
+      ],
+      "name": "getAssertion",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "asserter",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "proposer",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "disputer",
+              "type": "address"
+            },
+            {
+              "internalType": "bool",
+              "name": "proposedOutcome",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "resolvedOutcome",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint256",
+              "name": "reward",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "bond",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "startTime",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "endTime",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bool",
+              "name": "claimed",
+              "type": "bool"
+            },
+            {
+              "internalType": "address",
+              "name": "winner",
+              "type": "address"
+            },
+            {
+              "internalType": "string",
+              "name": "description",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct OptimisticOracle.EventAssertion",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "assertionId",
+          "type": "uint256"
+        }
+      ],
+      "name": "getResolution",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "assertionId",
+          "type": "uint256"
+        }
+      ],
+      "name": "getState",
+      "outputs": [
+        {
+          "internalType": "enum OptimisticOracle.State",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "nextAssertionId",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "assertionId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "outcome",
+          "type": "bool"
+        }
+      ],
+      "name": "proposeOutcome",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_decider",
+          "type": "address"
+        }
+      ],
+      "name": "setDecider",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "assertionId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "resolvedOutcome",
+          "type": "bool"
+        }
+      ],
+      "name": "settleAssertion",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0xbe391b24cced23db187ca759d883b239b5f406e50ac875d78ae30366d8c3a445",
+  "receipt": {
+    "to": null,
+    "from": "0xd64074521fe9029dc358581744d72B01FEFCB52D",
+    "contractAddress": "0x5E91b07C5893eA93A2b1c3F1248502e604B0d208",
+    "transactionIndex": 120,
+    "gasUsed": "1516586",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x4b55b890e0ad432ddc4f262f3a4d99cc0f40f2d10a20a118b7df5b0c02eeffad",
+    "transactionHash": "0xbe391b24cced23db187ca759d883b239b5f406e50ac875d78ae30366d8c3a445",
+    "logs": [],
+    "blockNumber": 10615365,
+    "cumulativeGasUsed": "25719664",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0x8E10a343946851d608f746DF05e0605DB5f512E1"
+  ],
+  "numDeployments": 2,
+  "solcInputHash": "1d017ef9c299b22346a1657432ddc4e8",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.30+commit.73712a01\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_decider\",\"type\":\"address\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"AlreadyClaimed\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"AlreadySettled\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"AssertionNotFound\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"AssertionProposed\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"AwaitingDecider\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidTime\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidValue\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NotDisputedAssertion\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NotProposedAssertion\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"OnlyDecider\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"OnlyOwner\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ProposalDisputed\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"TransferFailed\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"assertionId\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"outcome\",\"type\":\"bool\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"winner\",\"type\":\"address\"}],\"name\":\"AssertionSettled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"oldDecider\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"newDecider\",\"type\":\"address\"}],\"name\":\"DeciderUpdated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"assertionId\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"asserter\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"description\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"reward\",\"type\":\"uint256\"}],\"name\":\"EventAsserted\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"assertionId\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"disputer\",\"type\":\"address\"}],\"name\":\"OutcomeDisputed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"assertionId\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"proposer\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"outcome\",\"type\":\"bool\"}],\"name\":\"OutcomeProposed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"assertionId\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"asserter\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"RefundClaimed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"assertionId\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"winner\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"RewardClaimed\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"DISPUTE_WINDOW\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MINIMUM_ASSERTION_WINDOW\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"string\",\"name\":\"description\",\"type\":\"string\"},{\"internalType\":\"uint256\",\"name\":\"startTime\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"endTime\",\"type\":\"uint256\"}],\"name\":\"assertEvent\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"assertions\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"asserter\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"proposer\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"disputer\",\"type\":\"address\"},{\"internalType\":\"bool\",\"name\":\"proposedOutcome\",\"type\":\"bool\"},{\"internalType\":\"bool\",\"name\":\"resolvedOutcome\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"reward\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"bond\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"startTime\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"endTime\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"claimed\",\"type\":\"bool\"},{\"internalType\":\"address\",\"name\":\"winner\",\"type\":\"address\"},{\"internalType\":\"string\",\"name\":\"description\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"assertionId\",\"type\":\"uint256\"}],\"name\":\"claimDisputedReward\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"assertionId\",\"type\":\"uint256\"}],\"name\":\"claimRefund\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"assertionId\",\"type\":\"uint256\"}],\"name\":\"claimUndisputedReward\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"decider\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"assertionId\",\"type\":\"uint256\"}],\"name\":\"disputeOutcome\",\"outputs\":[],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"assertionId\",\"type\":\"uint256\"}],\"name\":\"getAssertion\",\"outputs\":[{\"components\":[{\"internalType\":\"address\",\"name\":\"asserter\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"proposer\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"disputer\",\"type\":\"address\"},{\"internalType\":\"bool\",\"name\":\"proposedOutcome\",\"type\":\"bool\"},{\"internalType\":\"bool\",\"name\":\"resolvedOutcome\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"reward\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"bond\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"startTime\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"endTime\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"claimed\",\"type\":\"bool\"},{\"internalType\":\"address\",\"name\":\"winner\",\"type\":\"address\"},{\"internalType\":\"string\",\"name\":\"description\",\"type\":\"string\"}],\"internalType\":\"struct OptimisticOracle.EventAssertion\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"assertionId\",\"type\":\"uint256\"}],\"name\":\"getResolution\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"assertionId\",\"type\":\"uint256\"}],\"name\":\"getState\",\"outputs\":[{\"internalType\":\"enum OptimisticOracle.State\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"nextAssertionId\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"assertionId\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"outcome\",\"type\":\"bool\"}],\"name\":\"proposeOutcome\",\"outputs\":[],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_decider\",\"type\":\"address\"}],\"name\":\"setDecider\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"assertionId\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"resolvedOutcome\",\"type\":\"bool\"}],\"name\":\"settleAssertion\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{\"assertEvent(string,uint256,uint256)\":{\"details\":\"Requires ETH payment as reward for correct proposers. Bond requirement is 2x the reward.      Sets default timestamps if not provided. Validates timing requirements.\",\"params\":{\"description\":\"Human-readable description of the event (e.g. \\\"Did X happen by time Y?\\\")\",\"endTime\":\"When the assertion expires (0 for startTime + minimum window)\",\"startTime\":\"When proposals can begin (0 for current block timestamp)\"},\"returns\":{\"_0\":\"The unique assertion ID for the newly created assertion\"}},\"claimDisputedReward(uint256)\":{\"details\":\"Anyone can trigger this function. Pays decider fee and transfers remaining rewards to winner.      Can only be called after decider has settled the dispute.\",\"params\":{\"assertionId\":\"The unique identifier of the disputed assertion to claim rewards for\"}},\"claimRefund(uint256)\":{\"details\":\"Anyone can trigger this function. Returns the original reward to the asserter.      Can only be called after assertion deadline has passed without any proposals.\",\"params\":{\"assertionId\":\"The unique identifier of the expired assertion to claim refund for\"}},\"claimUndisputedReward(uint256)\":{\"details\":\"Anyone can trigger this function. Transfers reward + bond to the proposer.      Can only be called after dispute window has passed without disputes.\",\"params\":{\"assertionId\":\"The unique identifier of the assertion to claim rewards for\"}},\"disputeOutcome(uint256)\":{\"details\":\"Requires bonding ETH equal to the bond amount. Can only dispute once per assertion      and must be within the dispute window after proposal.\",\"params\":{\"assertionId\":\"The unique identifier of the assertion to dispute\"}},\"getAssertion(uint256)\":{\"details\":\"Provides access to all fields of the EventAssertion struct\",\"params\":{\"assertionId\":\"The unique identifier of the assertion to retrieve\"},\"returns\":{\"_0\":\"The complete EventAssertion struct containing all assertion data\"}},\"getResolution(uint256)\":{\"details\":\"For undisputed assertions, returns the proposed outcome after dispute window.      For disputed assertions, returns the decider's resolved outcome.\",\"params\":{\"assertionId\":\"The unique identifier of the assertion to get resolution for\"},\"returns\":{\"_0\":\"The final boolean outcome of the assertion\"}},\"getState(uint256)\":{\"details\":\"Evaluates assertion progress through states: Invalid, Asserted, Proposed, Disputed, Settled, Expired\",\"params\":{\"assertionId\":\"The unique identifier of the assertion to check state for\"},\"returns\":{\"_0\":\"The current State enum value representing the assertion's status\"}},\"proposeOutcome(uint256,bool)\":{\"details\":\"Requires bonding ETH equal to 2x the original reward. Sets dispute window deadline.      Can only be called once per assertion and within the assertion time window.\",\"params\":{\"assertionId\":\"The unique identifier of the assertion to propose an outcome for\",\"outcome\":\"The proposed boolean outcome (true or false) for the event\"}},\"setDecider(address)\":{\"details\":\"Changes the address authorized to settle disputed assertions.      Emits DeciderUpdated event with old and new addresses.\",\"params\":{\"_decider\":\"The new address that will act as decider for disputed assertions\"}},\"settleAssertion(uint256,bool)\":{\"details\":\"Sets the resolved outcome and determines winner based on proposal accuracy.\",\"params\":{\"assertionId\":\"The unique identifier of the disputed assertion to settle\",\"resolvedOutcome\":\"The decider's determination of the true outcome\"}}},\"version\":1},\"userdoc\":{\"errors\":{\"AssertionNotFound()\":[{\"notice\":\"Errors //////\"}]},\"events\":{\"EventAsserted(uint256,address,string,uint256)\":{\"notice\":\"Events /////\"}},\"kind\":\"user\",\"methods\":{\"assertEvent(string,uint256,uint256)\":{\"notice\":\"Creates a new assertion about an event with a true/false outcome\"},\"claimDisputedReward(uint256)\":{\"notice\":\"Claims reward for disputed assertions after decider settlement\"},\"claimRefund(uint256)\":{\"notice\":\"Claims refund for assertions that receive no proposals before deadline\"},\"claimUndisputedReward(uint256)\":{\"notice\":\"Claims reward for undisputed assertions after dispute window expires\"},\"constructor\":{\"notice\":\"Constructor ///\"},\"disputeOutcome(uint256)\":{\"notice\":\"Disputes a proposed outcome by bonding ETH\"},\"getAssertion(uint256)\":{\"notice\":\"Returns the complete assertion details for a given assertion ID\"},\"getResolution(uint256)\":{\"notice\":\"Returns the final resolved outcome of a settled assertion\"},\"getState(uint256)\":{\"notice\":\"Returns the current state of an assertion based on its lifecycle stage\"},\"proposeOutcome(uint256,bool)\":{\"notice\":\"Proposes the outcome (true or false) for an asserted event\"},\"setDecider(address)\":{\"notice\":\"Updates the decider address (only contract owner)\"},\"settleAssertion(uint256,bool)\":{\"notice\":\"Resolves disputed assertions by determining the correct outcome (only decider)\"}},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/02_Optimistic/OptimisticOracle.sol\":\"OptimisticOracle\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"contracts/02_Optimistic/OptimisticOracle.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity >=0.8.0 <0.9.0;\\n\\ncontract OptimisticOracle {\\n    ////////////////\\n    /// Enums //////\\n    ////////////////\\n\\n    enum State {\\n        Invalid,\\n        Asserted,\\n        Proposed,\\n        Disputed,\\n        Settled,\\n        Expired\\n    }\\n\\n    /////////////////\\n    /// Errors //////\\n    /////////////////\\n\\n    error AssertionNotFound();\\n    error AssertionProposed();\\n    error InvalidValue();\\n    error InvalidTime();\\n    error ProposalDisputed();\\n    error NotProposedAssertion();\\n    error AlreadyClaimed();\\n    error AlreadySettled();\\n    error AwaitingDecider();\\n    error NotDisputedAssertion();\\n    error OnlyDecider();\\n    error OnlyOwner();\\n    error TransferFailed();\\n\\n    //////////////////////\\n    /// State Variables //\\n    //////////////////////\\n\\n    struct EventAssertion {\\n        address asserter;\\n        address proposer;\\n        address disputer;\\n        bool proposedOutcome;\\n        bool resolvedOutcome;\\n        uint256 reward;\\n        uint256 bond;\\n        uint256 startTime;\\n        uint256 endTime;\\n        bool claimed;\\n        address winner;\\n        string description;\\n    }\\n\\n    uint256 public constant MINIMUM_ASSERTION_WINDOW = 3 minutes;\\n    uint256 public constant DISPUTE_WINDOW = 3 minutes;\\n    address public decider;\\n    address public owner;\\n    uint256 public nextAssertionId = 1;\\n    mapping(uint256 => EventAssertion) public assertions;\\n\\n    ////////////////\\n    /// Events /////\\n    ////////////////\\n\\n    event EventAsserted(uint256 assertionId, address asserter, string description, uint256 reward);\\n    event OutcomeProposed(uint256 assertionId, address proposer, bool outcome);\\n    event OutcomeDisputed(uint256 assertionId, address disputer);\\n    event AssertionSettled(uint256 assertionId, bool outcome, address winner);\\n    event DeciderUpdated(address oldDecider, address newDecider);\\n    event RewardClaimed(uint256 assertionId, address winner, uint256 amount);\\n    event RefundClaimed(uint256 assertionId, address asserter, uint256 amount);\\n\\n    ///////////////////\\n    /// Modifiers /////\\n    ///////////////////\\n\\n    /**\\n     * @notice Modifier to restrict function access to the designated decider\\n     * @dev Ensures only the decider can settle disputed assertions\\n     */\\n    modifier onlyDecider() {\\n        if (msg.sender != decider) revert OnlyDecider();\\n        _;\\n    }\\n\\n    /**\\n     * @notice Modifier to restrict function access to the contract owner\\n     * @dev Ensures only the owner can update critical contract parameters\\n     */\\n    modifier onlyOwner() {\\n        if (msg.sender != owner) revert OnlyOwner();\\n        _;\\n    }\\n\\n    ///////////////////\\n    /// Constructor ///\\n    ///////////////////\\n\\n    constructor(address _decider) {\\n        decider = _decider;\\n        owner = msg.sender;\\n    }\\n\\n    ///////////////////\\n    /// Functions /////\\n    ///////////////////\\n\\n    /**\\n     * @notice Updates the decider address (only contract owner)\\n     * @dev Changes the address authorized to settle disputed assertions.\\n     *      Emits DeciderUpdated event with old and new addresses.\\n     * @param _decider The new address that will act as decider for disputed assertions\\n     */\\n    function setDecider(address _decider) external onlyOwner {\\n        address oldDecider = address(decider);\\n        decider = _decider;\\n        emit DeciderUpdated(oldDecider, _decider);\\n    }\\n\\n    /**\\n     * @notice Returns the complete assertion details for a given assertion ID\\n     * @dev Provides access to all fields of the EventAssertion struct\\n     * @param assertionId The unique identifier of the assertion to retrieve\\n     * @return The complete EventAssertion struct containing all assertion data\\n     */\\n    function getAssertion(uint256 assertionId) external view returns (EventAssertion memory) {\\n        return assertions[assertionId];\\n    }\\n\\n    /**\\n     * @notice Creates a new assertion about an event with a true/false outcome\\n     * @dev Requires ETH payment as reward for correct proposers. Bond requirement is 2x the reward.\\n     *      Sets default timestamps if not provided. Validates timing requirements.\\n     * @param description Human-readable description of the event (e.g. \\\"Did X happen by time Y?\\\")\\n     * @param startTime When proposals can begin (0 for current block timestamp)\\n     * @param endTime When the assertion expires (0 for startTime + minimum window)\\n     * @return The unique assertion ID for the newly created assertion\\n     */\\n    function assertEvent(\\n        string memory description,\\n        uint256 startTime,\\n        uint256 endTime\\n    ) external payable returns (uint256) {\\n        if (msg.value == 0) revert InvalidValue();\\n        if (startTime == 0) startTime = block.timestamp;\\n        else if (startTime < block.timestamp) revert InvalidTime();\\n        if (endTime == 0) endTime = startTime + MINIMUM_ASSERTION_WINDOW;\\n        else if (endTime < startTime + MINIMUM_ASSERTION_WINDOW) revert InvalidTime();\\n\\n        assertions[nextAssertionId] = EventAssertion({\\n            asserter: msg.sender,\\n            proposer: address(0),\\n            disputer: address(0),\\n            proposedOutcome: false,\\n            resolvedOutcome: false,\\n            reward: msg.value,\\n            bond: msg.value * 2,\\n            startTime: startTime,\\n            endTime: endTime,\\n            claimed: false,\\n            winner: address(0),\\n            description: description\\n        });\\n        emit EventAsserted(nextAssertionId, msg.sender, description, msg.value);\\n        return nextAssertionId++;\\n    }\\n\\n    /**\\n     * @notice Proposes the outcome (true or false) for an asserted event\\n     * @dev Requires bonding ETH equal to 2x the original reward. Sets dispute window deadline.\\n     *      Can only be called once per assertion and within the assertion time window.\\n     * @param assertionId The unique identifier of the assertion to propose an outcome for\\n     * @param outcome The proposed boolean outcome (true or false) for the event\\n     */\\n    function proposeOutcome(uint256 assertionId, bool outcome) external payable {\\n        if (assertionId >= nextAssertionId) revert AssertionNotFound();\\n        EventAssertion storage assertion = assertions[assertionId];\\n        if (assertion.proposer != address(0)) revert AssertionProposed();\\n        if (msg.value != assertion.bond) revert InvalidValue();\\n        if (block.timestamp < assertion.startTime || block.timestamp > assertion.endTime) revert InvalidTime();\\n\\n        assertion.proposer = msg.sender;\\n        assertion.proposedOutcome = outcome;\\n        assertion.endTime = block.timestamp + DISPUTE_WINDOW;\\n        emit OutcomeProposed(assertionId, msg.sender, outcome);\\n    }\\n\\n    /**\\n     * @notice Disputes a proposed outcome by bonding ETH\\n     * @dev Requires bonding ETH equal to the bond amount. Can only dispute once per assertion\\n     *      and must be within the dispute window after proposal.\\n     * @param assertionId The unique identifier of the assertion to dispute\\n     */\\n    function disputeOutcome(uint256 assertionId) external payable {\\n        if (assertionId >= nextAssertionId) revert AssertionNotFound();\\n        EventAssertion storage assertion = assertions[assertionId];\\n        if (assertion.proposer == address(0)) revert NotProposedAssertion();\\n        if (assertion.disputer != address(0)) revert ProposalDisputed();\\n        if (msg.value != assertion.bond) revert InvalidValue();\\n        if (block.timestamp > assertion.endTime) revert InvalidTime();\\n\\n        assertion.disputer = msg.sender;\\n        emit OutcomeDisputed(assertionId, msg.sender);\\n    }\\n\\n    /**\\n     * @notice Claims reward for undisputed assertions after dispute window expires\\n     * @dev Anyone can trigger this function. Transfers reward + bond to the proposer.\\n     *      Can only be called after dispute window has passed without disputes.\\n     * @param assertionId The unique identifier of the assertion to claim rewards for\\n     */\\n    function claimUndisputedReward(uint256 assertionId) external {\\n        if (assertionId >= nextAssertionId) revert AssertionNotFound();\\n\\n        EventAssertion storage assertion = assertions[assertionId];\\n        if (assertion.proposer == address(0)) revert NotProposedAssertion();\\n        if (assertion.disputer != address(0)) revert ProposalDisputed();\\n        if (block.timestamp <= assertion.endTime) revert InvalidTime();\\n        if (assertion.claimed) revert AlreadyClaimed();\\n\\n        assertion.claimed = true;\\n        assertion.winner = assertion.proposer;\\n        uint256 payout = assertion.reward + assertion.bond;\\n        (bool success, ) = assertion.proposer.call{ value: payout }(\\\"\\\");\\n        if (!success) revert TransferFailed();\\n        emit RewardClaimed(assertionId, assertion.proposer, payout);\\n    }\\n\\n    /**\\n     * @notice Claims reward for disputed assertions after decider settlement\\n     * @dev Anyone can trigger this function. Pays decider fee and transfers remaining rewards to winner.\\n     *      Can only be called after decider has settled the dispute.\\n     * @param assertionId The unique identifier of the disputed assertion to claim rewards for\\n     */\\n    function claimDisputedReward(uint256 assertionId) external {\\n        if (assertionId >= nextAssertionId) revert AssertionNotFound();\\n\\n        EventAssertion storage assertion = assertions[assertionId];\\n        if (assertion.disputer == address(0)) revert NotDisputedAssertion();\\n        if (assertion.winner == address(0)) revert AwaitingDecider();\\n        if (assertion.claimed) revert AlreadyClaimed();\\n\\n        assertion.claimed = true;\\n        uint256 totalPayout = assertion.reward + assertion.bond;\\n        (bool success, ) = assertion.winner.call{ value: totalPayout }(\\\"\\\");\\n        if (!success) revert TransferFailed();\\n        (success, ) = decider.call{ value: assertion.bond }(\\\"\\\");\\n        if (!success) revert TransferFailed();\\n        emit RewardClaimed(assertionId, assertion.winner, totalPayout);\\n    }\\n\\n    /**\\n     * @notice Claims refund for assertions that receive no proposals before deadline\\n     * @dev Anyone can trigger this function. Returns the original reward to the asserter.\\n     *      Can only be called after assertion deadline has passed without any proposals.\\n     * @param assertionId The unique identifier of the expired assertion to claim refund for\\n     */\\n    function claimRefund(uint256 assertionId) external {\\n        if (assertionId >= nextAssertionId) revert AssertionNotFound();\\n\\n        EventAssertion storage assertion = assertions[assertionId];\\n        if (assertion.proposer != address(0)) revert AssertionProposed();\\n        if (block.timestamp <= assertion.endTime) revert InvalidTime();\\n        if (assertion.claimed) revert AlreadyClaimed();\\n\\n        assertion.claimed = true;\\n        uint256 payout = assertion.reward;\\n        (bool success, ) = assertion.asserter.call{ value: payout }(\\\"\\\");\\n        if (!success) revert TransferFailed();\\n        emit RefundClaimed(assertionId, assertion.asserter, payout);\\n    }\\n\\n    /**\\n     * @notice Resolves disputed assertions by determining the correct outcome (only decider)\\n     * @dev Sets the resolved outcome and determines winner based on proposal accuracy.\\n     * @param assertionId The unique identifier of the disputed assertion to settle\\n     * @param resolvedOutcome The decider's determination of the true outcome\\n     */\\n    function settleAssertion(uint256 assertionId, bool resolvedOutcome) external onlyDecider {\\n        if (assertionId >= nextAssertionId) revert AssertionNotFound();\\n\\n        EventAssertion storage assertion = assertions[assertionId];\\n        if (assertion.disputer == address(0)) revert NotDisputedAssertion();\\n        if (assertion.winner != address(0)) revert AlreadySettled();\\n\\n        assertion.resolvedOutcome = resolvedOutcome;\\n        if (assertion.proposedOutcome == resolvedOutcome) {\\n            assertion.winner = assertion.proposer;\\n        } else {\\n            assertion.winner = assertion.disputer;\\n        }\\n\\n        emit AssertionSettled(assertionId, resolvedOutcome, assertion.winner);\\n    }\\n\\n    /**\\n     * @notice Returns the current state of an assertion based on its lifecycle stage\\n     * @dev Evaluates assertion progress through states: Invalid, Asserted, Proposed, Disputed, Settled, Expired\\n     * @param assertionId The unique identifier of the assertion to check state for\\n     * @return The current State enum value representing the assertion's status\\n     */\\n    function getState(uint256 assertionId) external view returns (State) {\\n        if (assertionId >= nextAssertionId) return State.Invalid;\\n\\n        EventAssertion storage assertion = assertions[assertionId];\\n        if (assertion.winner != address(0)) return State.Settled;\\n        if (assertion.disputer != address(0)) return State.Disputed;\\n        if (assertion.proposer != address(0)) {\\n            if (block.timestamp > assertion.endTime)\\n                return State.Settled; // Undisputed and dispute window expired\\n            else return State.Proposed; // Proposed but still within dispute window\\n        }\\n        if (block.timestamp > assertion.endTime) return State.Expired;\\n        return State.Asserted;\\n    }\\n\\n    /**\\n     * @notice Returns the final resolved outcome of a settled assertion\\n     * @dev For undisputed assertions, returns the proposed outcome after dispute window.\\n     *      For disputed assertions, returns the decider's resolved outcome.\\n     * @param assertionId The unique identifier of the assertion to get resolution for\\n     * @return The final boolean outcome of the assertion\\n     */\\n    function getResolution(uint256 assertionId) external view returns (bool) {\\n        if (assertionId >= nextAssertionId) revert AssertionNotFound();\\n\\n        EventAssertion storage assertion = assertions[assertionId];\\n        if (assertion.proposer == address(0)) revert NotProposedAssertion();\\n        if (assertion.disputer == address(0)) {\\n            if (block.timestamp > assertion.endTime)\\n                return assertion.proposedOutcome; // Undisputed resolution\\n            else revert InvalidTime(); // Still within dispute window\\n        } else {\\n            if (assertion.winner == address(0)) revert AwaitingDecider(); // Disputed but not yet settled\\n            return assertion.resolvedOutcome; // Disputed resolution determined by decider\\n        }\\n    }\\n}\\n\",\"keccak256\":\"0x7a4ea34330fd34c5faf85cb426d8f4548924dfac42a45584fd8033e8fced83e3\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x60806040526001600255348015601457600080fd5b506040516119d13803806119d1833981016040819052603191605e565b600080546001600160a01b039092166001600160a01b03199283161790556001805490911633179055608c565b600060208284031215606f57600080fd5b81516001600160a01b0381168114608557600080fd5b9392505050565b6119368061009b6000396000f3fe6080604052600436106100fe5760003560e01c806388553a2a11610095578063d21a727d11610064578063d21a727d146102aa578063d565a533146102ca578063db4295b7146102fa578063f585dc571461015b578063fc6def151461031a57600080fd5b806388553a2a146102395780638da5cb5b1461024c578063a9809c2b14610284578063b40b6d001461029757600080fd5b80634d7ba587116100d15780634d7ba587146101ab578063524232f6146101cb5780635b366bb9146102035780635b7baf641461021957600080fd5b806302f5ee7e146101035780631d99e167146101255780632db4f2331461015b57806344c9af281461017e575b600080fd5b34801561010f57600080fd5b5061012361011e3660046113e9565b61033a565b005b34801561013157600080fd5b506101456101403660046113e9565b61051d565b6040516101529190611448565b60405180910390f35b34801561016757600080fd5b5061017060b481565b604051908152602001610152565b34801561018a57600080fd5b5061019e6101993660046113e9565b6106d2565b604051610152919061152b565b3480156101b757600080fd5b506101236101c6366004611553565b61077f565b3480156101d757600080fd5b506101eb6101e63660046113e9565b61080c565b6040516101529c9b9a99989796959493929190611583565b34801561020f57600080fd5b5061017060025481565b34801561022557600080fd5b506101236102343660046113e9565b61090f565b610123610247366004611612565b610a84565b34801561025857600080fd5b5060015461026c906001600160a01b031681565b6040516001600160a01b039091168152602001610152565b6101236102923660046113e9565b610bc0565b6101706102a536600461165d565b610cde565b3480156102b657600080fd5b506101236102c53660046113e9565b610f3c565b3480156102d657600080fd5b506102ea6102e53660046113e9565b61115d565b6040519015158152602001610152565b34801561030657600080fd5b50610123610315366004611612565b61124f565b34801561032657600080fd5b5060005461026c906001600160a01b031681565b600254811061035c576040516325f67a0760e21b815260040160405180910390fd5b600081815260036020526040902060018101546001600160a01b031661039557604051638a83969360e01b815260040160405180910390fd5b60028101546001600160a01b0316156103c15760405163ac9725ff60e01b815260040160405180910390fd5b806006015442116103e5576040516337bf561360e11b815260040160405180910390fd5b600781015460ff161561040b57604051630c8d9eab60e31b815260040160405180910390fd5b6007810180546001838101546001600160a01b0316610100026001600160a81b0319909216919091171790556004810154600382015460009161044d9161173a565b60018301546040519192506000916001600160a01b039091169083908381818185875af1925050503d80600081146104a1576040519150601f19603f3d011682016040523d82523d6000602084013e6104a6565b606091505b50509050806104c8576040516312171d8360e31b815260040160405180910390fd5b6001830154604080518681526001600160a01b03909216602083015281018390527f24b5efa61dd1cfc659205a97fb8ed868f3cb8c81922bab2b96423e5de1de2cb7906060015b60405180910390a150505050565b604080516101808101825260008082526020820181905291810182905260608082018390526080820183905260a0820183905260c0820183905260e082018390526101008201839052610120820183905261014082019290925261016081019190915260008281526003602081815260409283902083516101808101855281546001600160a01b039081168252600183015481169382019390935260028201548084169582019590955260ff600160a01b8604811615156060830152600160a81b9095048516151560808201529281015460a0840152600481015460c0840152600581015460e084015260068101546101008085019190915260078201549485161515610120850152909304166101408201526008820180549192916101608401919061064990611753565b80601f016020809104026020016040519081016040528092919081815260200182805461067590611753565b80156106c25780601f10610697576101008083540402835291602001916106c2565b820191906000526020600020905b8154815290600101906020018083116106a557829003601f168201915b5050505050815250509050919050565b600060025482106106e557506000919050565b6000828152600360205260409020600781015461010090046001600160a01b0316156107145750600492915050565b60028101546001600160a01b0316156107305750600392915050565b60018101546001600160a01b0316156107615780600601544211156107585750600492915050565b50600292915050565b80600601544211156107765750600592915050565b50600192915050565b6001546001600160a01b031633146107aa57604051635fc483c560e01b815260040160405180910390fd5b600080546001600160a01b038381166001600160a01b031983168117909355604080519190921680825260208201939093527f44b195f672f12d3150e8ec40f5b2be271828f1e7be16b3a55e61f7a2c53efc3d91015b60405180910390a15050565b60036020819052600091825260409091208054600182015460028301549383015460048401546005850154600686015460078701546008880180546001600160a01b039889169a97891699888a169960ff600160a01b8b0481169a600160a81b900481169998979695908116946101009091049091169261088c90611753565b80601f01602080910402602001604051908101604052809291908181526020018280546108b890611753565b80156109055780601f106108da57610100808354040283529160200191610905565b820191906000526020600020905b8154815290600101906020018083116108e857829003601f168201915b505050505090508c565b6002548110610931576040516325f67a0760e21b815260040160405180910390fd5b600081815260036020526040902060018101546001600160a01b03161561096b5760405163062989cf60e11b815260040160405180910390fd5b8060060154421161098f576040516337bf561360e11b815260040160405180910390fd5b600781015460ff16156109b557604051630c8d9eab60e31b815260040160405180910390fd5b60078101805460ff19166001179055600381015481546040516000916001600160a01b03169083908381818185875af1925050503d8060008114610a15576040519150601f19603f3d011682016040523d82523d6000602084013e610a1a565b606091505b5050905080610a3c576040516312171d8360e31b815260040160405180910390fd5b8254604080518681526001600160a01b03909216602083015281018390527ff3f402280ef0a7905e124aa621b65eaeb2725c343e8b36d398ed78c29daf285c9060600161050f565b6002548210610aa6576040516325f67a0760e21b815260040160405180910390fd5b600082815260036020526040902060018101546001600160a01b031615610ae05760405163062989cf60e11b815260040160405180910390fd5b80600401543414610b0457604051632a9ffab760e21b815260040160405180910390fd5b8060050154421080610b195750806006015442115b15610b37576040516337bf561360e11b815260040160405180910390fd5b6001810180546001600160a01b03191633179055600281018054831515600160a01b0260ff60a01b19909116179055610b7160b44261173a565b600682015560408051848152336020820152831515918101919091527f2e97f40e66e2eaaa8ae31d3f66dfc8a18edb91c0bc70080dae0241aabc85f52b906060015b60405180910390a1505050565b6002548110610be2576040516325f67a0760e21b815260040160405180910390fd5b600081815260036020526040902060018101546001600160a01b0316610c1b57604051638a83969360e01b815260040160405180910390fd5b60028101546001600160a01b031615610c475760405163ac9725ff60e01b815260040160405180910390fd5b80600401543414610c6b57604051632a9ffab760e21b815260040160405180910390fd5b8060060154421115610c90576040516337bf561360e11b815260040160405180910390fd5b6002810180546001600160a01b031916339081179091556040805184815260208101929092527f4d1c7c2acc2af4568b065391bf84e3526ed432777f4780c7c92956c68198cd4c9101610800565b600034600003610d0157604051632a9ffab760e21b815260040160405180910390fd5b82600003610d1157429250610d32565b42831015610d32576040516337bf561360e11b815260040160405180910390fd5b81600003610d4c57610d4560b48461173a565b9150610d77565b610d5760b48461173a565b821015610d77576040516337bf561360e11b815260040160405180910390fd5b60408051610180810182523381526000602082018190529181018290526060810182905260808101919091523460a0820181905260c0820190610dbb906002611787565b81526020808201869052604080830186905260006060808501829052608080860183905260a09586018b9052600280548452600380875293859020885181546001600160a01b03199081166001600160a01b03928316178355978a01516001830180549099169082161790975594880151908501805493890151928901519187166001600160a81b031994851617600160a01b931515939093029290921760ff60a81b1916600160a81b91151591909102179055938501519082015560c0840151600482015560e084015160058201556101008085015160068301556101208501516007830180546101408801519616911515610100600160a81b0319169190911794909316029290921790556101608201516008820190610edd90826117ed565b509050507f4accbd7d2745189087b035e2702b3c41835f88430aa9adb958627224c1cbb321600254338634604051610f1894939291906118ac565b60405180910390a160028054906000610f30836118e7565b90915550949350505050565b6002548110610f5e576040516325f67a0760e21b815260040160405180910390fd5b600081815260036020526040902060028101546001600160a01b0316610f975760405163e8ac3fab60e01b815260040160405180910390fd5b600781015461010090046001600160a01b0316610fc757604051630b4132af60e41b815260040160405180910390fd5b600781015460ff1615610fed57604051630c8d9eab60e31b815260040160405180910390fd5b60078101805460ff19166001179055600481015460038201546000916110129161173a565b60078301546040519192506000916101009091046001600160a01b03169083908381818185875af1925050503d806000811461106a576040519150601f19603f3d011682016040523d82523d6000602084013e61106f565b606091505b5050905080611091576040516312171d8360e31b815260040160405180910390fd5b60005460048401546040516001600160a01b039092169160006040518083038185875af1925050503d80600081146110e5576040519150601f19603f3d011682016040523d82523d6000602084013e6110ea565b606091505b5050809150508061110e576040516312171d8360e31b815260040160405180910390fd5b6007830154604080518681526101009092046001600160a01b0316602083015281018390527f24b5efa61dd1cfc659205a97fb8ed868f3cb8c81922bab2b96423e5de1de2cb79060600161050f565b60006002548210611181576040516325f67a0760e21b815260040160405180910390fd5b600082815260036020526040902060018101546001600160a01b03166111ba57604051638a83969360e01b815260040160405180910390fd5b60028101546001600160a01b03166112055780600601544211156111ec5760020154600160a01b900460ff1692915050565b6040516337bf561360e11b815260040160405180910390fd5b600781015461010090046001600160a01b031661123557604051630b4132af60e41b815260040160405180910390fd5b60020154600160a81b900460ff1692915050565b50919050565b6000546001600160a01b0316331461127a57604051631bc723a960e31b815260040160405180910390fd5b600254821061129c576040516325f67a0760e21b815260040160405180910390fd5b600082815260036020526040902060028101546001600160a01b03166112d55760405163e8ac3fab60e01b815260040160405180910390fd5b600781015461010090046001600160a01b0316156113055760405162560ff960e81b815260040160405180910390fd5b600281018054831515600160a81b810260ff60a81b199092169190911791829055600160a01b90910460ff1615150361136a5760018101546007820180546001600160a01b0390921661010002610100600160a81b0319909216919091179055611398565b60028101546007820180546001600160a01b0390921661010002610100600160a81b03199092169190911790555b60078101546040805185815284151560208201526101009092046001600160a01b0316908201527f27f6caee7bcd705e478ea4783620995916b1b3d562d683c8932a0c5d5998d95890606001610bb3565b6000602082840312156113fb57600080fd5b5035919050565b6000815180845260005b818110156114285760208185018101518683018201520161140c565b506000602082860101526020601f19601f83011685010191505092915050565b602081526114626020820183516001600160a01b03169052565b6000602083015161147e60408401826001600160a01b03169052565b5060408301516001600160a01b0381166060840152506060830151801515608084015250608083015180151560a08401525060a083015160c083015260c083015160e083015260e08301516101008301526101008301516101208301526101208301516114f061014084018215159052565b506101408301516001600160a01b03811661016084015250610160830151610180808401526115236101a0840182611402565b949350505050565b602081016006831061154d57634e487b7160e01b600052602160045260246000fd5b91905290565b60006020828403121561156557600080fd5b81356001600160a01b038116811461157c57600080fd5b9392505050565b6001600160a01b038d811682528c811660208301528b166040820152891515606082015288151560808201528760a08201528660c08201528560e0820152846101008201526115d761012082018515159052565b6001600160a01b0383166101408201526101806101608201526000611600610180830184611402565b9e9d5050505050505050505050505050565b6000806040838503121561162557600080fd5b823591506020830135801515811461163c57600080fd5b809150509250929050565b634e487b7160e01b600052604160045260246000fd5b60008060006060848603121561167257600080fd5b833567ffffffffffffffff81111561168957600080fd5b8401601f8101861361169a57600080fd5b803567ffffffffffffffff8111156116b4576116b4611647565b604051601f8201601f19908116603f0116810167ffffffffffffffff811182821017156116e3576116e3611647565b6040528181528282016020018810156116fb57600080fd5b816020840160208301376000602092820183015297908601359650604090950135949350505050565b634e487b7160e01b600052601160045260246000fd5b8082018082111561174d5761174d611724565b92915050565b600181811c9082168061176757607f821691505b60208210810361124957634e487b7160e01b600052602260045260246000fd5b808202811582820484141761174d5761174d611724565b601f8211156117e857806000526020600020601f840160051c810160208510156117c55750805b601f840160051c820191505b818110156117e557600081556001016117d1565b50505b505050565b815167ffffffffffffffff81111561180757611807611647565b61181b816118158454611753565b8461179e565b6020601f82116001811461184f57600083156118375750848201515b600019600385901b1c1916600184901b1784556117e5565b600084815260208120601f198516915b8281101561187f578785015182556020948501946001909201910161185f565b508482101561189d5786840151600019600387901b60f8161c191681555b50505050600190811b01905550565b8481526001600160a01b03841660208201526080604082018190526000906118d690830185611402565b905082606083015295945050505050565b6000600182016118f9576118f9611724565b506001019056fea2646970667358221220d4816327ab566fdf05c7dc8b2ff5a0bee059dc9096d02cf183573d0f1a68523664736f6c634300081e0033",
+  "deployedBytecode": "0x6080604052600436106100fe5760003560e01c806388553a2a11610095578063d21a727d11610064578063d21a727d146102aa578063d565a533146102ca578063db4295b7146102fa578063f585dc571461015b578063fc6def151461031a57600080fd5b806388553a2a146102395780638da5cb5b1461024c578063a9809c2b14610284578063b40b6d001461029757600080fd5b80634d7ba587116100d15780634d7ba587146101ab578063524232f6146101cb5780635b366bb9146102035780635b7baf641461021957600080fd5b806302f5ee7e146101035780631d99e167146101255780632db4f2331461015b57806344c9af281461017e575b600080fd5b34801561010f57600080fd5b5061012361011e3660046113e9565b61033a565b005b34801561013157600080fd5b506101456101403660046113e9565b61051d565b6040516101529190611448565b60405180910390f35b34801561016757600080fd5b5061017060b481565b604051908152602001610152565b34801561018a57600080fd5b5061019e6101993660046113e9565b6106d2565b604051610152919061152b565b3480156101b757600080fd5b506101236101c6366004611553565b61077f565b3480156101d757600080fd5b506101eb6101e63660046113e9565b61080c565b6040516101529c9b9a99989796959493929190611583565b34801561020f57600080fd5b5061017060025481565b34801561022557600080fd5b506101236102343660046113e9565b61090f565b610123610247366004611612565b610a84565b34801561025857600080fd5b5060015461026c906001600160a01b031681565b6040516001600160a01b039091168152602001610152565b6101236102923660046113e9565b610bc0565b6101706102a536600461165d565b610cde565b3480156102b657600080fd5b506101236102c53660046113e9565b610f3c565b3480156102d657600080fd5b506102ea6102e53660046113e9565b61115d565b6040519015158152602001610152565b34801561030657600080fd5b50610123610315366004611612565b61124f565b34801561032657600080fd5b5060005461026c906001600160a01b031681565b600254811061035c576040516325f67a0760e21b815260040160405180910390fd5b600081815260036020526040902060018101546001600160a01b031661039557604051638a83969360e01b815260040160405180910390fd5b60028101546001600160a01b0316156103c15760405163ac9725ff60e01b815260040160405180910390fd5b806006015442116103e5576040516337bf561360e11b815260040160405180910390fd5b600781015460ff161561040b57604051630c8d9eab60e31b815260040160405180910390fd5b6007810180546001838101546001600160a01b0316610100026001600160a81b0319909216919091171790556004810154600382015460009161044d9161173a565b60018301546040519192506000916001600160a01b039091169083908381818185875af1925050503d80600081146104a1576040519150601f19603f3d011682016040523d82523d6000602084013e6104a6565b606091505b50509050806104c8576040516312171d8360e31b815260040160405180910390fd5b6001830154604080518681526001600160a01b03909216602083015281018390527f24b5efa61dd1cfc659205a97fb8ed868f3cb8c81922bab2b96423e5de1de2cb7906060015b60405180910390a150505050565b604080516101808101825260008082526020820181905291810182905260608082018390526080820183905260a0820183905260c0820183905260e082018390526101008201839052610120820183905261014082019290925261016081019190915260008281526003602081815260409283902083516101808101855281546001600160a01b039081168252600183015481169382019390935260028201548084169582019590955260ff600160a01b8604811615156060830152600160a81b9095048516151560808201529281015460a0840152600481015460c0840152600581015460e084015260068101546101008085019190915260078201549485161515610120850152909304166101408201526008820180549192916101608401919061064990611753565b80601f016020809104026020016040519081016040528092919081815260200182805461067590611753565b80156106c25780601f10610697576101008083540402835291602001916106c2565b820191906000526020600020905b8154815290600101906020018083116106a557829003601f168201915b5050505050815250509050919050565b600060025482106106e557506000919050565b6000828152600360205260409020600781015461010090046001600160a01b0316156107145750600492915050565b60028101546001600160a01b0316156107305750600392915050565b60018101546001600160a01b0316156107615780600601544211156107585750600492915050565b50600292915050565b80600601544211156107765750600592915050565b50600192915050565b6001546001600160a01b031633146107aa57604051635fc483c560e01b815260040160405180910390fd5b600080546001600160a01b038381166001600160a01b031983168117909355604080519190921680825260208201939093527f44b195f672f12d3150e8ec40f5b2be271828f1e7be16b3a55e61f7a2c53efc3d91015b60405180910390a15050565b60036020819052600091825260409091208054600182015460028301549383015460048401546005850154600686015460078701546008880180546001600160a01b039889169a97891699888a169960ff600160a01b8b0481169a600160a81b900481169998979695908116946101009091049091169261088c90611753565b80601f01602080910402602001604051908101604052809291908181526020018280546108b890611753565b80156109055780601f106108da57610100808354040283529160200191610905565b820191906000526020600020905b8154815290600101906020018083116108e857829003601f168201915b505050505090508c565b6002548110610931576040516325f67a0760e21b815260040160405180910390fd5b600081815260036020526040902060018101546001600160a01b03161561096b5760405163062989cf60e11b815260040160405180910390fd5b8060060154421161098f576040516337bf561360e11b815260040160405180910390fd5b600781015460ff16156109b557604051630c8d9eab60e31b815260040160405180910390fd5b60078101805460ff19166001179055600381015481546040516000916001600160a01b03169083908381818185875af1925050503d8060008114610a15576040519150601f19603f3d011682016040523d82523d6000602084013e610a1a565b606091505b5050905080610a3c576040516312171d8360e31b815260040160405180910390fd5b8254604080518681526001600160a01b03909216602083015281018390527ff3f402280ef0a7905e124aa621b65eaeb2725c343e8b36d398ed78c29daf285c9060600161050f565b6002548210610aa6576040516325f67a0760e21b815260040160405180910390fd5b600082815260036020526040902060018101546001600160a01b031615610ae05760405163062989cf60e11b815260040160405180910390fd5b80600401543414610b0457604051632a9ffab760e21b815260040160405180910390fd5b8060050154421080610b195750806006015442115b15610b37576040516337bf561360e11b815260040160405180910390fd5b6001810180546001600160a01b03191633179055600281018054831515600160a01b0260ff60a01b19909116179055610b7160b44261173a565b600682015560408051848152336020820152831515918101919091527f2e97f40e66e2eaaa8ae31d3f66dfc8a18edb91c0bc70080dae0241aabc85f52b906060015b60405180910390a1505050565b6002548110610be2576040516325f67a0760e21b815260040160405180910390fd5b600081815260036020526040902060018101546001600160a01b0316610c1b57604051638a83969360e01b815260040160405180910390fd5b60028101546001600160a01b031615610c475760405163ac9725ff60e01b815260040160405180910390fd5b80600401543414610c6b57604051632a9ffab760e21b815260040160405180910390fd5b8060060154421115610c90576040516337bf561360e11b815260040160405180910390fd5b6002810180546001600160a01b031916339081179091556040805184815260208101929092527f4d1c7c2acc2af4568b065391bf84e3526ed432777f4780c7c92956c68198cd4c9101610800565b600034600003610d0157604051632a9ffab760e21b815260040160405180910390fd5b82600003610d1157429250610d32565b42831015610d32576040516337bf561360e11b815260040160405180910390fd5b81600003610d4c57610d4560b48461173a565b9150610d77565b610d5760b48461173a565b821015610d77576040516337bf561360e11b815260040160405180910390fd5b60408051610180810182523381526000602082018190529181018290526060810182905260808101919091523460a0820181905260c0820190610dbb906002611787565b81526020808201869052604080830186905260006060808501829052608080860183905260a09586018b9052600280548452600380875293859020885181546001600160a01b03199081166001600160a01b03928316178355978a01516001830180549099169082161790975594880151908501805493890151928901519187166001600160a81b031994851617600160a01b931515939093029290921760ff60a81b1916600160a81b91151591909102179055938501519082015560c0840151600482015560e084015160058201556101008085015160068301556101208501516007830180546101408801519616911515610100600160a81b0319169190911794909316029290921790556101608201516008820190610edd90826117ed565b509050507f4accbd7d2745189087b035e2702b3c41835f88430aa9adb958627224c1cbb321600254338634604051610f1894939291906118ac565b60405180910390a160028054906000610f30836118e7565b90915550949350505050565b6002548110610f5e576040516325f67a0760e21b815260040160405180910390fd5b600081815260036020526040902060028101546001600160a01b0316610f975760405163e8ac3fab60e01b815260040160405180910390fd5b600781015461010090046001600160a01b0316610fc757604051630b4132af60e41b815260040160405180910390fd5b600781015460ff1615610fed57604051630c8d9eab60e31b815260040160405180910390fd5b60078101805460ff19166001179055600481015460038201546000916110129161173a565b60078301546040519192506000916101009091046001600160a01b03169083908381818185875af1925050503d806000811461106a576040519150601f19603f3d011682016040523d82523d6000602084013e61106f565b606091505b5050905080611091576040516312171d8360e31b815260040160405180910390fd5b60005460048401546040516001600160a01b039092169160006040518083038185875af1925050503d80600081146110e5576040519150601f19603f3d011682016040523d82523d6000602084013e6110ea565b606091505b5050809150508061110e576040516312171d8360e31b815260040160405180910390fd5b6007830154604080518681526101009092046001600160a01b0316602083015281018390527f24b5efa61dd1cfc659205a97fb8ed868f3cb8c81922bab2b96423e5de1de2cb79060600161050f565b60006002548210611181576040516325f67a0760e21b815260040160405180910390fd5b600082815260036020526040902060018101546001600160a01b03166111ba57604051638a83969360e01b815260040160405180910390fd5b60028101546001600160a01b03166112055780600601544211156111ec5760020154600160a01b900460ff1692915050565b6040516337bf561360e11b815260040160405180910390fd5b600781015461010090046001600160a01b031661123557604051630b4132af60e41b815260040160405180910390fd5b60020154600160a81b900460ff1692915050565b50919050565b6000546001600160a01b0316331461127a57604051631bc723a960e31b815260040160405180910390fd5b600254821061129c576040516325f67a0760e21b815260040160405180910390fd5b600082815260036020526040902060028101546001600160a01b03166112d55760405163e8ac3fab60e01b815260040160405180910390fd5b600781015461010090046001600160a01b0316156113055760405162560ff960e81b815260040160405180910390fd5b600281018054831515600160a81b810260ff60a81b199092169190911791829055600160a01b90910460ff1615150361136a5760018101546007820180546001600160a01b0390921661010002610100600160a81b0319909216919091179055611398565b60028101546007820180546001600160a01b0390921661010002610100600160a81b03199092169190911790555b60078101546040805185815284151560208201526101009092046001600160a01b0316908201527f27f6caee7bcd705e478ea4783620995916b1b3d562d683c8932a0c5d5998d95890606001610bb3565b6000602082840312156113fb57600080fd5b5035919050565b6000815180845260005b818110156114285760208185018101518683018201520161140c565b506000602082860101526020601f19601f83011685010191505092915050565b602081526114626020820183516001600160a01b03169052565b6000602083015161147e60408401826001600160a01b03169052565b5060408301516001600160a01b0381166060840152506060830151801515608084015250608083015180151560a08401525060a083015160c083015260c083015160e083015260e08301516101008301526101008301516101208301526101208301516114f061014084018215159052565b506101408301516001600160a01b03811661016084015250610160830151610180808401526115236101a0840182611402565b949350505050565b602081016006831061154d57634e487b7160e01b600052602160045260246000fd5b91905290565b60006020828403121561156557600080fd5b81356001600160a01b038116811461157c57600080fd5b9392505050565b6001600160a01b038d811682528c811660208301528b166040820152891515606082015288151560808201528760a08201528660c08201528560e0820152846101008201526115d761012082018515159052565b6001600160a01b0383166101408201526101806101608201526000611600610180830184611402565b9e9d5050505050505050505050505050565b6000806040838503121561162557600080fd5b823591506020830135801515811461163c57600080fd5b809150509250929050565b634e487b7160e01b600052604160045260246000fd5b60008060006060848603121561167257600080fd5b833567ffffffffffffffff81111561168957600080fd5b8401601f8101861361169a57600080fd5b803567ffffffffffffffff8111156116b4576116b4611647565b604051601f8201601f19908116603f0116810167ffffffffffffffff811182821017156116e3576116e3611647565b6040528181528282016020018810156116fb57600080fd5b816020840160208301376000602092820183015297908601359650604090950135949350505050565b634e487b7160e01b600052601160045260246000fd5b8082018082111561174d5761174d611724565b92915050565b600181811c9082168061176757607f821691505b60208210810361124957634e487b7160e01b600052602260045260246000fd5b808202811582820484141761174d5761174d611724565b601f8211156117e857806000526020600020601f840160051c810160208510156117c55750805b601f840160051c820191505b818110156117e557600081556001016117d1565b50505b505050565b815167ffffffffffffffff81111561180757611807611647565b61181b816118158454611753565b8461179e565b6020601f82116001811461184f57600083156118375750848201515b600019600385901b1c1916600184901b1784556117e5565b600084815260208120601f198516915b8281101561187f578785015182556020948501946001909201910161185f565b508482101561189d5786840151600019600387901b60f8161c191681555b50505050600190811b01905550565b8481526001600160a01b03841660208201526080604082018190526000906118d690830185611402565b905082606083015295945050505050565b6000600182016118f9576118f9611724565b506001019056fea2646970667358221220d4816327ab566fdf05c7dc8b2ff5a0bee059dc9096d02cf183573d0f1a68523664736f6c634300081e0033",
+  "devdoc": {
+    "kind": "dev",
+    "methods": {
+      "assertEvent(string,uint256,uint256)": {
+        "details": "Requires ETH payment as reward for correct proposers. Bond requirement is 2x the reward.      Sets default timestamps if not provided. Validates timing requirements.",
+        "params": {
+          "description": "Human-readable description of the event (e.g. \"Did X happen by time Y?\")",
+          "endTime": "When the assertion expires (0 for startTime + minimum window)",
+          "startTime": "When proposals can begin (0 for current block timestamp)"
+        },
+        "returns": {
+          "_0": "The unique assertion ID for the newly created assertion"
+        }
+      },
+      "claimDisputedReward(uint256)": {
+        "details": "Anyone can trigger this function. Pays decider fee and transfers remaining rewards to winner.      Can only be called after decider has settled the dispute.",
+        "params": {
+          "assertionId": "The unique identifier of the disputed assertion to claim rewards for"
+        }
+      },
+      "claimRefund(uint256)": {
+        "details": "Anyone can trigger this function. Returns the original reward to the asserter.      Can only be called after assertion deadline has passed without any proposals.",
+        "params": {
+          "assertionId": "The unique identifier of the expired assertion to claim refund for"
+        }
+      },
+      "claimUndisputedReward(uint256)": {
+        "details": "Anyone can trigger this function. Transfers reward + bond to the proposer.      Can only be called after dispute window has passed without disputes.",
+        "params": {
+          "assertionId": "The unique identifier of the assertion to claim rewards for"
+        }
+      },
+      "disputeOutcome(uint256)": {
+        "details": "Requires bonding ETH equal to the bond amount. Can only dispute once per assertion      and must be within the dispute window after proposal.",
+        "params": {
+          "assertionId": "The unique identifier of the assertion to dispute"
+        }
+      },
+      "getAssertion(uint256)": {
+        "details": "Provides access to all fields of the EventAssertion struct",
+        "params": {
+          "assertionId": "The unique identifier of the assertion to retrieve"
+        },
+        "returns": {
+          "_0": "The complete EventAssertion struct containing all assertion data"
+        }
+      },
+      "getResolution(uint256)": {
+        "details": "For undisputed assertions, returns the proposed outcome after dispute window.      For disputed assertions, returns the decider's resolved outcome.",
+        "params": {
+          "assertionId": "The unique identifier of the assertion to get resolution for"
+        },
+        "returns": {
+          "_0": "The final boolean outcome of the assertion"
+        }
+      },
+      "getState(uint256)": {
+        "details": "Evaluates assertion progress through states: Invalid, Asserted, Proposed, Disputed, Settled, Expired",
+        "params": {
+          "assertionId": "The unique identifier of the assertion to check state for"
+        },
+        "returns": {
+          "_0": "The current State enum value representing the assertion's status"
+        }
+      },
+      "proposeOutcome(uint256,bool)": {
+        "details": "Requires bonding ETH equal to 2x the original reward. Sets dispute window deadline.      Can only be called once per assertion and within the assertion time window.",
+        "params": {
+          "assertionId": "The unique identifier of the assertion to propose an outcome for",
+          "outcome": "The proposed boolean outcome (true or false) for the event"
+        }
+      },
+      "setDecider(address)": {
+        "details": "Changes the address authorized to settle disputed assertions.      Emits DeciderUpdated event with old and new addresses.",
+        "params": {
+          "_decider": "The new address that will act as decider for disputed assertions"
+        }
+      },
+      "settleAssertion(uint256,bool)": {
+        "details": "Sets the resolved outcome and determines winner based on proposal accuracy.",
+        "params": {
+          "assertionId": "The unique identifier of the disputed assertion to settle",
+          "resolvedOutcome": "The decider's determination of the true outcome"
+        }
+      }
+    },
+    "version": 1
+  },
+  "userdoc": {
+    "errors": {
+      "AssertionNotFound()": [
+        {
+          "notice": "Errors //////"
+        }
+      ]
+    },
+    "events": {
+      "EventAsserted(uint256,address,string,uint256)": {
+        "notice": "Events /////"
+      }
+    },
+    "kind": "user",
+    "methods": {
+      "assertEvent(string,uint256,uint256)": {
+        "notice": "Creates a new assertion about an event with a true/false outcome"
+      },
+      "claimDisputedReward(uint256)": {
+        "notice": "Claims reward for disputed assertions after decider settlement"
+      },
+      "claimRefund(uint256)": {
+        "notice": "Claims refund for assertions that receive no proposals before deadline"
+      },
+      "claimUndisputedReward(uint256)": {
+        "notice": "Claims reward for undisputed assertions after dispute window expires"
+      },
+      "constructor": {
+        "notice": "Constructor ///"
+      },
+      "disputeOutcome(uint256)": {
+        "notice": "Disputes a proposed outcome by bonding ETH"
+      },
+      "getAssertion(uint256)": {
+        "notice": "Returns the complete assertion details for a given assertion ID"
+      },
+      "getResolution(uint256)": {
+        "notice": "Returns the final resolved outcome of a settled assertion"
+      },
+      "getState(uint256)": {
+        "notice": "Returns the current state of an assertion based on its lifecycle stage"
+      },
+      "proposeOutcome(uint256,bool)": {
+        "notice": "Proposes the outcome (true or false) for an asserted event"
+      },
+      "setDecider(address)": {
+        "notice": "Updates the decider address (only contract owner)"
+      },
+      "settleAssertion(uint256,bool)": {
+        "notice": "Resolves disputed assertions by determining the correct outcome (only decider)"
+      }
+    },
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 70,
+        "contract": "contracts/02_Optimistic/OptimisticOracle.sol:OptimisticOracle",
+        "label": "decider",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 72,
+        "contract": "contracts/02_Optimistic/OptimisticOracle.sol:OptimisticOracle",
+        "label": "owner",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_address"
+      },
+      {
+        "astId": 75,
+        "contract": "contracts/02_Optimistic/OptimisticOracle.sol:OptimisticOracle",
+        "label": "nextAssertionId",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 80,
+        "contract": "contracts/02_Optimistic/OptimisticOracle.sol:OptimisticOracle",
+        "label": "assertions",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_mapping(t_uint256,t_struct(EventAssertion)62_storage)"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_mapping(t_uint256,t_struct(EventAssertion)62_storage)": {
+        "encoding": "mapping",
+        "key": "t_uint256",
+        "label": "mapping(uint256 => struct OptimisticOracle.EventAssertion)",
+        "numberOfBytes": "32",
+        "value": "t_struct(EventAssertion)62_storage"
+      },
+      "t_string_storage": {
+        "encoding": "bytes",
+        "label": "string",
+        "numberOfBytes": "32"
+      },
+      "t_struct(EventAssertion)62_storage": {
+        "encoding": "inplace",
+        "label": "struct OptimisticOracle.EventAssertion",
+        "members": [
+          {
+            "astId": 39,
+            "contract": "contracts/02_Optimistic/OptimisticOracle.sol:OptimisticOracle",
+            "label": "asserter",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_address"
+          },
+          {
+            "astId": 41,
+            "contract": "contracts/02_Optimistic/OptimisticOracle.sol:OptimisticOracle",
+            "label": "proposer",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_address"
+          },
+          {
+            "astId": 43,
+            "contract": "contracts/02_Optimistic/OptimisticOracle.sol:OptimisticOracle",
+            "label": "disputer",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_address"
+          },
+          {
+            "astId": 45,
+            "contract": "contracts/02_Optimistic/OptimisticOracle.sol:OptimisticOracle",
+            "label": "proposedOutcome",
+            "offset": 20,
+            "slot": "2",
+            "type": "t_bool"
+          },
+          {
+            "astId": 47,
+            "contract": "contracts/02_Optimistic/OptimisticOracle.sol:OptimisticOracle",
+            "label": "resolvedOutcome",
+            "offset": 21,
+            "slot": "2",
+            "type": "t_bool"
+          },
+          {
+            "astId": 49,
+            "contract": "contracts/02_Optimistic/OptimisticOracle.sol:OptimisticOracle",
+            "label": "reward",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 51,
+            "contract": "contracts/02_Optimistic/OptimisticOracle.sol:OptimisticOracle",
+            "label": "bond",
+            "offset": 0,
+            "slot": "4",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 53,
+            "contract": "contracts/02_Optimistic/OptimisticOracle.sol:OptimisticOracle",
+            "label": "startTime",
+            "offset": 0,
+            "slot": "5",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 55,
+            "contract": "contracts/02_Optimistic/OptimisticOracle.sol:OptimisticOracle",
+            "label": "endTime",
+            "offset": 0,
+            "slot": "6",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 57,
+            "contract": "contracts/02_Optimistic/OptimisticOracle.sol:OptimisticOracle",
+            "label": "claimed",
+            "offset": 0,
+            "slot": "7",
+            "type": "t_bool"
+          },
+          {
+            "astId": 59,
+            "contract": "contracts/02_Optimistic/OptimisticOracle.sol:OptimisticOracle",
+            "label": "winner",
+            "offset": 1,
+            "slot": "7",
+            "type": "t_address"
+          },
+          {
+            "astId": 61,
+            "contract": "contracts/02_Optimistic/OptimisticOracle.sol:OptimisticOracle",
+            "label": "description",
+            "offset": 0,
+            "slot": "8",
+            "type": "t_string_storage"
+          }
+        ],
+        "numberOfBytes": "288"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}
